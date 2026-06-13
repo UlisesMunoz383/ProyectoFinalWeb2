@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de usuarios</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #E0FBFC;
+            color: #293241;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #293241;
+            color: #E0FBFC;
+            padding: 0.8rem 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.1rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        header button {
+            background: transparent;
+            border-radius: 999px;
+            border: 1px solid #98C1D9;
+            color: #E0FBFC;
+            font-size: 0.75rem;
+            padding: 0.35rem 0.9rem;
+            cursor: pointer;
+        }
+        header button:hover {
+            background: #EE6C4D;
+            border-color: #EE6C4D;
+        }
+
+        main {
+            flex: 1;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 980px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+        .panel-header h2 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: #293241;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #98C1D9;
+            box-shadow: 0 14px 40px rgba(0,0,0,0.08);
+            padding: 1.1rem 1.4rem 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.8rem;
+            align-items: flex-end;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            margin-bottom: 0.2rem;
+            font-weight: 600;
+            color: #3D5A80;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.5rem 0.6rem;
+            border-radius: 8px;
+            border: 1px solid #98C1D9;
+            font-size: 0.85rem;
+            outline: none;
+            background: #E0FBFC;
+        }
+
+        .form-group input:focus {
+            border-color: #EE6C4D;
+            box-shadow: 0 0 0 1px rgba(238,108,77,0.35);
+            background: #ffffff;
+        }
+
+        .btn-primary {
+            border: none;
+            border-radius: 999px;
+            padding: 0.55rem 1.1rem;
+            background: #EE6C4D;
+            color: #E0FBFC;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(238,108,77,0.4);
+            margin-top: 0.9rem;
+        }
+        .btn-primary:hover {
+            background: #e45a37;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        thead {
+            background: #98C1D9;
+        }
+
+        th, td {
+            padding: 0.55rem 0.65rem;
+            border-bottom: 1px solid #E0FBFC;
+            text-align: left;
+        }
+
+        th {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #293241;
+            letter-spacing: 0.04em;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #F4F9FB;
+        }
+
+        tbody tr:hover {
+            background: #D8ECF5;
+        }
+
+        .col-id {
+            width: 60px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 0.7rem;
+            color: #3D5A80;
+        }
+
+        .actions {
+            text-align: right;
+            white-space: nowrap;
+            width: 140px;
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            padding: 0;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .btn-edit {
+            color: #3D5A80;
+            margin-right: 0.5rem;
+        }
+
+        .btn-delete {
+            color: #EE6C4D;
+        }
+
+        .btn-edit:hover,
+        .btn-delete:hover {
+            text-decoration: underline;
+        }
+
+        .edit-row {
+            background: #DFF5E8 !important;
+        }
+
+        .edit-input {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #3D5A80;
+            background: transparent;
+            font-size: 0.85rem;
+            padding: 0.1rem 0.05rem;
+            outline: none;
+        }
+
+        .edit-actions button {
+            margin-left: 0.4rem;
+            font-size: 0.75rem;
+        }
+
+        .btn-save {
+            color: #3D5A80;
+            font-weight: 600;
+        }
+
+        .btn-cancel {
+            color: #64748b;
+        }
+
+        .status-msg {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 0.4rem;
+            min-height: 1rem;
+        }
+
+        .status-error {
+            color: #EE6C4D;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Panel de usuarios</h1>
+        <button type="button" onclick="window.location.href = '/login.html'">
+            Cerrar sesión
+        </button>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="panel-header">
+                <h2>Inicio</h2>
+            </div>
+            <section class="card">
+                <form id="newUserForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nuevo-nombre">Nombre</label>
+                            <input id="nuevo-nombre" name="nombre" type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nuevo-email">Email</label>
+                            <input id="nuevo-email" name="email" type="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nuevo-pass">Contraseña</label>
+                            <input id="nuevo-pass" name="password" type="password" required>
+                        </div>
+                        <div>
+                            <button class="btn-primary" type="submit">Guardar usuario</button>
+                        </div>
+                    </div>
+                    <div id="form-status" class="status-msg"></div>
+                </form>
+            </section>
+            <section class="card">
+                <div id="tabla-status" class="status-msg"></div>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="col-id">ID</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th class="actions">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-usuarios">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const API_URL = '/api';
+
+        const FrontUsuarios = {
+            async cargarUsuarios() {
+                const tablaStatus = document.getElementById('tabla-status');
+                tablaStatus.textContent = 'Cargando usuarios...';
+
+                try {
+                    const res = await fetch(API_URL + '/usuarios');
+                    const lista = await res.json();
+                    this.pintarTabla(lista);
+                    tablaStatus.textContent = lista.length + ' usuario(s) encontrados.';
+                    tablaStatus.classList.remove('status-error');
+                } catch (e) {
+                    console.error(e);
+                    tablaStatus.textContent = 'No se pudieron obtener los usuarios.';
+                    tablaStatus.classList.add('status-error');
+                }
+            },
+
+            pintarTabla(usuarios) {
+                const tbody = document.getElementById('tabla-usuarios');
+                tbody.innerHTML = '';
+
+                usuarios.forEach(function(user) {
+                    const tr = document.createElement('tr');
+                    tr.setAttribute('data-id', user.id);
+
+                    tr.innerHTML =
+                        '<td class="col-id">#' + user.id + '</td>' +
+                        '<td>' + user.nombre + '</td>' +
+                        '<td>' + user.email + '</td>' +
+                        '<td class="actions">' +
+                            '<button class="btn-link btn-edit" data-action="edit">Editar</button>' +
+                            '<button class="btn-link btn-delete" data-action="delete">Eliminar</button>' +
+                        '</td>';
+
+                    tbody.appendChild(tr);
+                });
+            },
+
+            activarEdicion(fila) {
+                const id = fila.getAttribute('data-id');
+                const celdas = fila.querySelectorAll('td');
+
+                const nombreActual = celdas[1].textContent;
+                const emailActual  = celdas[2].textContent;
+
+                fila.classList.add('edit-row');
+                fila.innerHTML =
+                    '<td class="col-id">#' + id + '</td>' +
+                    '<td><input class="edit-input" id="edit-nombre-' + id + '" value="' + nombreActual + '"></td>' +
+                    '<td><input class="edit-input" id="edit-email-' + id + '" value="' + emailActual + '"></td>' +
+                    '<td class="actions edit-actions">' +
+                        '<button class="btn-link btn-save" data-action="save">Guardar</button>' +
+                        '<button class="btn-link btn-cancel" data-action="cancel">Cancelar</button>' +
+                    '</td>';
+            },
+
+            async guardarEdicion(fila) {
+                const id = fila.getAttribute('data-id');
+                const nombre = document.getElementById('edit-nombre-' + id).value.trim();
+                const email  = document.getElementById('edit-email-' + id).value.trim();
+
+                if (!nombre || !email) {
+                    alert('Nombre y email son obligatorios.');
+                    return;
+                }
+
+                await fetch(API_URL + '/usuarios/' + id, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre: nombre, email: email })
+                });
+
+                this.cargarUsuarios();
+            }
+        };
+
+        document.getElementById('newUserForm').addEventListener('submit', async function(ev) {
+            ev.preventDefault();
+
+            const formStatus = document.getElementById('form-status');
+            formStatus.textContent = '';
+
+            const nombre = document.getElementById('nuevo-nombre').value.trim();
+            const email  = document.getElementById('nuevo-email').value.trim();
+            const pass   = document.getElementById('nuevo-pass').value.trim();
+
+            if (!nombre || !email || !pass) {
+                formStatus.textContent = 'Todos los campos son obligatorios.';
+                formStatus.classList.add('status-error');
+                return;
+            }
+
+            try {
+                const resp = await fetch(API_URL + '/usuarios', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre: nombre, email: email, password: pass })
+                });
+
+                if (!resp.ok) {
+                    let errText = 'Error al guardar.';
+                    try {
+                        const err = await resp.json();
+                        errText += ' ' + JSON.stringify(err);
+                    } catch (_) {}
+                    formStatus.textContent = errText;
+                    formStatus.classList.add('status-error');
+                    return;
+                }
+
+                formStatus.textContent = 'Usuario registrado correctamente.';
+                formStatus.classList.remove('status-error');
+
+                document.getElementById('newUserForm').reset();
+                FrontUsuarios.cargarUsuarios();
+            } catch (e) {
+                console.error(e);
+                formStatus.textContent = 'No se pudo conectar con el servidor.';
+                formStatus.classList.add('status-error');
+            }
+        });
+
+        document.getElementById('tabla-usuarios').addEventListener('click', async function(ev) {
+            const btn = ev.target.closest('button');
+            if (!btn) return;
+
+            const fila = btn.closest('tr');
+            const accion = btn.getAttribute('data-action');
+            const id = fila.getAttribute('data-id');
+
+            if (accion === 'edit') {
+                FrontUsuarios.activarEdicion(fila);
+            }
+
+            if (accion === 'cancel') {
+                FrontUsuarios.cargarUsuarios();
+            }
+
+            if (accion === 'save') {
+                await FrontUsuarios.guardarEdicion(fila);
+            }
+
+            if (accion === 'delete') {
+                if (confirm('¿Seguro que deseas eliminar este usuario?')) {
+                    await fetch(API_URL + '/usuarios/' + id, { method: 'DELETE' });
+                    FrontUsuarios.cargarUsuarios();
+                }
+            }
+        });
+
+        // Cargar usuarios al entrar
+        FrontUsuarios.cargarUsuarios();
+    </script>
+</body>
+</html>

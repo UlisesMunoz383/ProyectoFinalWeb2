@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Acceso - Sistema de Usuarios</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top, #3D5A80 0, #293241 55%, #293241 100%);
+            color: #293241;
+        }
+
+        .login-wrapper {
+            background: #E0FBFC;
+            padding: 2.2rem 2.4rem;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(152,193,217,0.45), transparent 55%);
+            pointer-events: none;
+        }
+
+        .login-header {
+            position: relative;
+            margin-bottom: 1.6rem;
+        }
+
+        .login-title {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: #293241;
+        }
+
+        .login-sub {
+            margin: 0.45rem 0 0;
+            font-size: 0.8rem;
+            color: #3D5A80;
+            opacity: 0.9;
+        }
+
+        .accent-bar {
+            width: 52px;
+            height: 3px;
+            border-radius: 999px;
+            background: #EE6C4D;
+            margin-top: 0.7rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.75rem;
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+            color: #3D5A80;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.6rem 0.7rem;
+            border-radius: 8px;
+            border: 1px solid #98C1D9;
+            font-size: 0.9rem;
+            margin-bottom: 0.9rem;
+            outline: none;
+            background: rgba(224, 251, 252, 0.8);
+        }
+
+        input:focus {
+            border-color: #EE6C4D;
+            box-shadow: 0 0 0 1px rgba(238,108,77,0.35);
+            background: #ffffff;
+        }
+
+        button {
+            width: 100%;
+            padding: 0.7rem;
+            border-radius: 999px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            background: #EE6C4D;
+            color: #E0FBFC;
+            box-shadow: 0 8px 18px rgba(238,108,77,0.45);
+            transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background 0.12s;
+        }
+
+        button:hover {
+            background: #e65a37;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(238,108,77,0.5);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 12px rgba(238,108,77,0.4);
+        }
+
+        .msg {
+            margin-top: 0.7rem;
+            min-height: 1rem;
+            font-size: 0.75rem;
+            text-align: center;
+            color: #EE6C4D;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="login-header">
+            <h1 class="login-title">Iniciar sesión</h1>
+            <div class="accent-bar"></div>
+        </div>
+
+        <form id="loginForm" autocomplete="off">
+            <label for="email">Correo electrónico</label>
+            <input id="email" type="email" required>
+
+            <label for="password">Contraseña</label>
+            <input id="password" type="password" required>
+
+            <button type="submit">Entrar</button>
+            <div id="msg" class="msg"></div>
+        </form>
+    </div>
+
+    <script>
+        const API = '/api';
+
+        document.getElementById('loginForm').addEventListener('submit', async (ev) => {
+            ev.preventDefault();
+
+            const email = document.getElementById('email').value.trim();
+            const pwd   = document.getElementById('password').value.trim();
+            const msgEl = document.getElementById('msg');
+            msgEl.textContent = '';
+
+            try {
+                const resp = await fetch(API + '/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email, password: pwd })
+                });
+
+                const data = await resp.json();
+
+                if (!resp.ok || !data.success) {
+                    msgEl.textContent = data.message || 'Correo o contraseña incorrectos.';
+                    return;
+                }
+
+                window.location.href = '/inicio.html';
+            } catch (e) {
+                console.error(e);
+                msgEl.textContent = 'No se pudo conectar con el servidor.';
+            }
+        });
+    </script>
+</body>
+</html>
